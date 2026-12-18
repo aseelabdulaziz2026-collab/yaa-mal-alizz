@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يا مال العز | المكتبة الرقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#073f3b;--deep:#052e2c;--mid:#12665c;--gold:#c6a66b;--cream:#f5f2e9;--paper:#fffdf8;--ink:#203632;--muted:#71817a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--cream);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+header{position:absolute;top:0;right:0;left:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px 7%;color:white;border-bottom:1px solid #ffffff25}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:'Amiri',serif;font-size:25px}
+.brand-name{font-size:17px;font-weight:700}.brand-sub{font-size:10px;color:#d3ded9;letter-spacing:1px}
+nav{display:flex;gap:27px;align-items:center}nav a{font-size:13px;color:#e5eeea;transition:.2s}nav a:hover{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:8px;padding:7px 12px}
+.hero{min-height:690px;display:flex;align-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(3,43,40,.68),rgba(3,54,49,.88)),url("initiative-bg.jpg") center 31%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--cream) 0%,transparent 25%);pointer-events:none}
+.hero-content{position:relative;z-index:1;width:min(850px,86%);margin:100px auto 75px;text-align:center}
+.eyebrow{color:#e0c58f;font-size:12px;letter-spacing:3px;margin-bottom:22px}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(55px,9vw,100px);line-height:1.15;margin:0;font-weight:700}.hero h1 span{color:#dfc58e}
+.hero-line{width:65px;height:2px;background:var(--gold);margin:28px auto}
+.hero p{max-width:650px;margin:auto;color:#edf3ef;line-height:2.1;font-size:17px}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{border:1px solid var(--gold);padding:12px 25px;border-radius:4px;font-weight:600;font-size:13px;transition:.2s}
+.btn-primary{background:var(--gold);color:var(--deep)}.btn-primary:hover{background:#dfc58e}.btn-outline{color:white}.btn-outline:hover{background:#ffffff18}
+section{padding:85px 7%}.section-head{text-align:center;margin-bottom:40px}.kicker{color:#a17e43;font-size:11px;letter-spacing:2px;font-weight:700}
+.section-head h2{font-family:'Amiri',serif;color:var(--green);font-size:42px;margin:8px 0}
+.section-head p{color:var(--muted);font-size:14px;max-width:650px;line-height:2;margin:auto}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;max-width:1100px;margin:auto}
+.intro h2{font-family:'Amiri',serif;font-size:39px;color:var(--green);margin:0 0 17px}
+.intro p{line-height:2.15;color:#64746e;font-size:15px}
+.intro-note{border-right:3px solid var(--gold);padding:12px 20px;background:#fffdf8;color:#52665f;line-height:2;font-size:14px;margin-top:20px}
+.intro-art{min-height:310px;background:var(--green);color:white;padding:38px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.intro-art::before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff28;border-radius:50%;left:-70px;top:-80px}
+.intro-art .big{font-family:'Amiri',serif;font-size:65px;color:var(--gold);line-height:1}
+.intro-art p{color:#e0e9e4;line-height:2;max-width:350px}.intro-art small{color:#c6a66b;letter-spacing:2px}
+.stats{background:var(--deep);color:white;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:35px 7%}
+.stat strong{display:block;color:var(--gold);font-family:'Amiri',serif;font-size:33px}.stat span{font-size:12px;color:#d0ddd7}
+.library{background:#f0eee5}
+.library-tools{max-width:1100px;margin:0 auto 30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.search{flex:1;min-width:220px}.search input{width:100%;padding:14px 18px;border:1px solid #d9ded6;background:#fffdf8;outline:none;border-radius:4px;color:var(--ink)}
+.search input:focus{border-color:var(--mid)}.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{border:1px solid #d4d9d1;background:transparent;color:#5c6d66;padding:10px 14px;border-radius:3px;font-size:12px}
+.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}
+.book-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.article-card{background:var(--paper);border:1px solid #e8e5da;padding:25px;min-height:240px;display:flex;flex-direction:column;transition:.25s;position:relative}
+.article-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #183c3010;border-color:#c7ae7c}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.card-number{font-family:'Amiri',serif;color:#b9a47b;font-size:27px}.tag{background:#e9efe9;color:#397064;padding:5px 10px;font-size:10px;border-radius:2px}
+.article-card h3{font-family:'Amiri',serif;color:var(--green);font-size:25px;margin:0 0 10px}
+.article-card p{color:#77837d;font-size:13px;line-height:1.9;margin:0 0 22px}
+.read-link{margin-top:auto;align-self:flex-start;background:none;border:0;padding:0;color:#987541;font-weight:700;font-size:12px}.read-link:hover{color:var(--green)}
+.topics{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.topic{background:white;border:1px solid #e8e5da;padding:25px 18px;text-align:center}
+.topic-symbol{width:44px;height:44px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid #d7c49c;color:#a48650;font-family:'Amiri',serif;font-size:24px;border-radius:50%}
+.topic h3{font-size:15px;color:var(--green);margin:0 0 7px}.topic p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.quote{background:var(--green);color:white;text-align:center;padding:75px 8%}.quote-mark{font-family:'Amiri',serif;color:var(--gold);font-size:60px;line-height:.7}
+.quote h2{font-family:'Amiri',serif;font-size:35px;max-width:800px;margin:20px auto}.quote p{color:#d4e0da;font-size:13px;line-height:2}
+.sources{max-width:850px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.source{display:flex;justify-content:space-between;align-items:center;padding:17px 19px;background:white;border:1px solid #e7e5dc;font-size:13px}
+.source span{color:var(--green);font-weight:600}.source a{color:#a08048;font-size:12px}.source a:hover{text-decoration:underline}
+footer{background:#042b29;color:white;padding:35px 7%;text-align:center}
+.footer-title{font-family:'Amiri',serif;font-size:27px;color:var(--gold)}footer p{font-size:12px;color:#c4d3cc;line-height:2}
+.footer-school{border-top:1px solid #ffffff22;margin-top:25px;padding-top:20px;color:#e0e8e3;font-size:12px}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#061d1bd9;padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+.modal.show{display:flex}.modal-box{background:var(--paper);width:min(780px,100%);max-height:90vh;overflow-y:auto;padding:clamp(23px,5vw,55px);position:relative;border-top:4px solid var(--gold)}
+.close{position:sticky;top:0;float:left;border:0;background:var(--green);color:white;width:35px;height:35px;border-radius:50%;font-size:20px;z-index:2}
+.modal-category{color:#a17e43;font-size:12px}.modal-box h2{font-family:'Amiri',serif;color:var(--green);font-size:36px;margin:12px 0}
+.modal-body{line-height:2.2;color:#4d6259;font-size:15px}.modal-body h3{color:var(--green);font-size:18px;margin-top:25px}.modal-body ul{padding-right:22px}.modal-body li{margin:8px 0}
+@media(max-width:800px){header{padding:17px 5%}nav{display:none;position:absolute;top:75px;right:5%;left:5%;background:var(--deep);padding:20px;flex-direction:column;align-items:stretch;gap:17px}nav.open{display:flex}.menu-btn{display:block}.hero{min-height:620px}.intro{grid-template-columns:1fr;gap:25px}.book-grid{grid-template-columns:repeat(2,1fr)}.topics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.book-grid{grid-template-columns:1fr}.stats{padding:25px 4%}.stat strong{font-size:25px}.stat span{font-size:10px}.sources{grid-template-columns:1fr}section{padding:65px 6%}.section-head h2{font-size:35px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark">ع</div><div><div class="brand-name">يا مال العز</div><div class="brand-sub">المكتبة الرقمية</div></div></div>
+  <nav id="nav"><a href="#home">الرئيسية</a><a href="#about">عن المبادرة</a><a href="#library">المكتبة</a><a href="#topics">الأقسام</a><a href="#sources">المصادر</a></nav>
+  <button class="menu-btn" onclick="toggleMenu()">القائمة</button>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-content">
+  <div class="eyebrow">مبادرة وطنية • مكتبة معرفية رقمية</div>
+  <h1>يا مال <span>العز</span></h1><div class="hero-line"></div>
+  <p>مساحة معرفية وطنية نعبّر من خلالها عن الاعتزاز بحماة الوطن، ونتعرّف على دورهم وتضحياتهم، ونرسّخ قيم الانتماء والمسؤولية والتلاحم بين أفراد المجتمع.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#library">اكتشفي المكتبة</a><a class="btn btn-outline" href="#about">تعرّفي على المبادرة</a></div>
+</div></section>
+<section id="about"><div class="intro"><div>
+  <div class="kicker">عن المبادرة</div><h2>الوفاء موقف، والاعتزاز قيمة</h2>
+  <p>تأتي مبادرة «يا مال العز» لتعزيز مشاعر التقدير والوفاء لمنسوبي وزارة الدفاع المرابطين في ميادين الواجب، ولأسرهم التي تشاركهم مسؤولية الصبر والدعم. وهي مساحة للتعبير عن الامتنان، والتعريف بالدور الذي يقوم به حماة الوطن في خدمة المملكة والمحافظة على أمنها.</p>
+  <p>ولا يقتصر الاعتزاز على الكلمات؛ بل يظهر في الوعي، والدعاء، والتعاون، ونشر الرسائل الإيجابية، والمشاركة المجتمعية التي تعكس تقديرنا لكل من يؤدي واجبه بإخلاص.</p>
+  <div class="intro-note">هدف المكتبة هو جمع مواد معرفية وتوعوية تساعد الزائرة على فهم المبادرة وقيمها، والاطلاع على موضوعات مرتبطة بالوطن والأسرة والمسؤولية المجتمعية.</div>
+</div><div class="intro-art"><small>يا مال العز</small><div class="big">العز<br>والوفاء</div><p>نعتز بمن يخدم وطنه، ونقدّر كل أسرة تقف خلفه، ونؤمن أن التلاحم مسؤولية يشترك فيها الجميع.</p></div></div></section>
+<div class="stats"><div class="stat"><strong>الانتماء</strong><span>قيمة وطنية راسخة</span></div><div class="stat"><strong>التلاحم</strong><span>مجتمع متكاتف</span></div><div class="stat"><strong>الوفاء</strong><span>تقدير وعرفان</span></div></div>
+<section class="library" id="library"><div class="section-head"><div class="kicker">اكتشفي وتعلّمي</div><h2>المكتبة الرقمية</h2><p>مجموعة من المقالات والمواد التوعوية التي تتناول المبادرة، وحماة الوطن، والأسرة، والقيم الوطنية، والمسؤولية المجتمعية. اختاري موضوعاً لبدء القراءة.</p></div>
+<div class="library-tools"><div class="search"><input id="searchInput" type="search" placeholder="ابحثي عن موضوع أو كلمة..." oninput="renderArticles()"></div>
+<div class="filters"><button class="filter active" data-filter="الكل" onclick="setFilter(this)">الكل</button><button class="filter" data-filter="المبادرة" onclick="setFilter(this)">المبادرة</button><button class="filter" data-filter="حماة الوطن" onclick="setFilter(this)">حماة الوطن</button><button class="filter" data-filter="الأسرة" onclick="setFilter(this)">الأسرة</button><button class="filter" data-filter="القيم الوطنية" onclick="setFilter(this)">القيم الوطنية</button><button class="filter" data-filter="المجتمع" onclick="setFilter(this)">المجتمع</button></div></div>
+<div class="book-grid" id="articleGrid"></div></section>
+<section id="topics"><div class="section-head"><div class="kicker">مسارات المعرفة</div><h2>ماذا ستجدين في المكتبة؟</h2><p>تعرّفي على المسارات الأساسية التي تنظم محتوى المكتبة.</p></div>
+<div class="topics"><div class="topic"><div class="topic-symbol">و</div><h3>المبادرة</h3><p>التعريف بالمبادرة وأهدافها ورسالتها.</p></div><div class="topic"><div class="topic-symbol">ع</div><h3>حماة الوطن</h3><p>التقدير والوعي بدور منسوبي القوات المسلحة.</p></div><div class="topic"><div class="topic-symbol">أ</div><h3>الأسرة</h3><p>الدعم الأسري وأثره في التماسك والاستقرار.</p></div><div class="topic"><div class="topic-symbol">ق</div><h3>القيم الوطنية</h3><p>الانتماء والولاء والمسؤولية والمواطنة.</p></div></div></section>
+<div class="quote"><div class="quote-mark">“</div><h2>يا مال العز نرددها.. وجنودنا نجسدها</h2><p>كلمات تحمل معنى الاعتزاز، وتعبّر عن التقدير لكل من يخدم وطنه، وعن الامتنان لأسر المرابطين ولكل من يساندهم.</p></div>
+<section id="sources"><div class="section-head"><div class="kicker">للمعرفة الموثوقة</div><h2>مصادر ومراجع</h2><p>روابط رسمية تساعد على التوسع في معرفة الجهات الوطنية والخدمات والمبادرات ذات الصلة.</p></div>
+<div class="sources"><div class="source"><span>وزارة الدفاع</span><a href="https://www.mod.gov.sa/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div><div class="source"><span>وزارة التعليم</span><a href="https://www.moe.gov.sa/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div><div class="source"><span>المنصة الوطنية للعمل التطوعي</span><a href="https://nvg.gov.sa/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div><div class="source"><span>رؤية السعودية 2030</span><a href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener">زيارة الموقع ↗</a></div></div></section>
+</main>
+<footer><div class="footer-title">يا مال العز</div><p>مكتبة رقمية وطنية للتوعية والتقدير وتعزيز قيم الانتماء والتلاحم.</p><div class="footer-school"><div>إبتدائية ومتوسطة وثانوية زبارة رشيد</div><div>مديرة المدرسة: عبدية صديق</div><div style="margin-top:12px;color:#a9bcb3">جميع الحقوق محفوظة للمحتوى التعريفي لهذه المكتبة</div></div></footer>
+<div class="modal" id="reader" onclick="outsideClose(event)"><article class="modal-box"><button class="close" onclick="closeReader()" aria-label="إغلاق">×</button><div class="modal-category" id="modalCategory"></div><h2 id="modalTitle"></h2><div class="modal-body" id="modalBody"></div></article></div>
+<script>
+const articles = [
+{category:"المبادرة",title:"يا مال العز: حكاية وفاء واعتزاز",desc:"مدخل للتعرف على المبادرة ورسالتها ومعانيها الوطنية.",body:`<p>تحمل مبادرة «يا مال العز» رسالة تقدير ووفاء لمنسوبي وزارة الدفاع المرابطين في ميادين الواجب، ولأسرهم التي تساندهم. وهي تعبير عن اعتزاز المجتمع بمن يؤدي واجبه في خدمة الوطن.</p><h3>ما فكرة المبادرة؟</h3><p>تقوم الفكرة على إبراز معاني التقدير والامتنان، وتعزيز التلاحم بين أفراد المجتمع ومنسوبي وزارة الدفاع وأسرهم، من خلال أنشطة توعوية ورسائل رقمية ومشاركات مجتمعية.</p><h3>لماذا نحتاج إلى مثل هذه المبادرات؟</h3><p>لأن التقدير يعزز الروابط الإنسانية، ويذكّر المجتمع بأهمية الوقوف مع الآخرين معنوياً، كما يفتح المجال أمام المؤسسات التعليمية والأفراد للمشاركة في نشر رسائل إيجابية ومسؤولة.</p><h3>رسالة المبادرة</h3><p>أن الاعتزاز بالوطن لا يكون بالشعارات وحدها، بل بالوعي والعمل والتكاتف والتقدير الصادق لكل من يسهم في خدمته.</p>`},
+{category:"حماة الوطن",title:"حماة الوطن ومسؤولية الخدمة",desc:"تعرفي على المعنى العام لخدمة الوطن وأهمية الواجب الوطني.",body:`<p>خدمة الوطن مسؤولية عظيمة تتطلب الإخلاص والانضباط والشعور بالواجب. ويؤدي منسوبو القوات المسلحة أدواراً متعددة في إطار مهامهم الرسمية، بما يرتبط بحماية المملكة وخدمة أمنها واستقرارها.</p><h3>ما معنى خدمة الوطن؟</h3><p>هي الإسهام في المحافظة على أمن المجتمع ومقدراته، والقيام بالمسؤوليات الموكلة إلى الفرد بإخلاص واحترام للأنظمة والتعليمات.</p><h3>صفات ترتبط بأداء الواجب</h3><ul><li>الانضباط والالتزام بالمسؤولية.</li><li>التعاون والعمل بروح الفريق.</li><li>الإخلاص والأمانة في أداء المهام.</li><li>احترام الأنظمة والتعليمات.</li></ul><h3>كيف نعبر عن التقدير؟</h3><p>يمكن التعبير عن التقدير من خلال الكلمة الطيبة، ونشر الرسائل الإيجابية، واحترام جهود الآخرين، والمشاركة في المبادرات المجتمعية التي تعزز التلاحم.</p>`},
+{category:"الأسرة",title:"أسرة المرابط: دعم يمتد أثره",desc:"مكانة الأسرة وأثر المساندة المعنوية في حياة أفرادها.",body:`<p>الأسرة جزء أساسي من حياة الإنسان، ومصدر مهم للدعم والاستقرار. وعندما يؤدي أحد أفراد الأسرة واجباً وطنياً يتطلب منه البعد عن المنزل أو الانشغال بمسؤولياته، يصبح للتعاون والتفاهم داخل الأسرة أهمية كبيرة.</p><h3>الدعم المعنوي</h3><p>قد تكون الكلمة المشجعة، والاهتمام، والتواصل، وتبادل المسؤوليات من الأمور التي تمنح أفراد الأسرة شعوراً بالطمأنينة والانتماء.</p><h3>كيف يمكن مساندة الأسرة؟</h3><ul><li>تقديم المساعدة عند الحاجة.</li><li>الاهتمام بالأطفال وكبار السن.</li><li>التواصل الإيجابي وتبادل الأخبار المطمئنة.</li><li>احترام خصوصية الأسرة وظروفها.</li></ul><h3>رسالة تقدير</h3><p>الوفاء لا يقتصر على من يؤدي واجبه، بل يشمل أيضاً أسرته التي تشاركه المسؤولية وتقدم له الدعم. لذلك فإن تقدير الأسرة واحترام خصوصيتها جزء من التقدير الحقيقي.</p>`},
+{category:"القيم الوطنية",title:"الانتماء الوطني: شعور يتحول إلى عمل",desc:"كيف يظهر الانتماء في السلوك اليومي والمسؤولية.",body:`<p>الانتماء الوطني هو شعور الفرد بارتباطه بوطنه ومجتمعه، واعتزازه بهويته وقيمه، وحرصه على المساهمة في تقدمه والمحافظة على مكتسباته.</p><h3>كيف نترجم الانتماء إلى سلوك؟</h3><ul><li>المحافظة على الممتلكات العامة.</li><li>احترام الأنظمة والحقوق.</li><li>الإسهام في الأعمال التطوعية.</li><li>التعامل باحترام مع أفراد المجتمع.</li><li>تحري الدقة قبل نشر الأخبار والمعلومات.</li></ul><h3>الانتماء في البيئة المدرسية</h3><p>تظهر المواطنة في المدرسة من خلال احترام المعلمات والزميلات، والمحافظة على المرافق، والتعاون، والالتزام، والمشاركة الإيجابية في الأنشطة الوطنية.</p><h3>خلاصة</h3><p>الانتماء ليس عبارة نرددها فقط؛ بل مسؤولية تظهر في اختياراتنا وأعمالنا اليومية.</p>`},
+{category:"المجتمع",title:"التلاحم المجتمعي وقوة التعاون",desc:"أهمية التكاتف بين أفراد المجتمع في أوقات المسؤولية.",body:`<p>يقوم المجتمع المتماسك على التعاون والاحترام المتبادل والشعور بالمسؤولية. وكلما أدرك أفراده أن لكل شخص دوراً في خدمة الآخرين، أصبحت العلاقات أكثر قوة واستقراراً.</p><h3>ما المقصود بالتلاحم المجتمعي؟</h3><p>هو ترابط أفراد المجتمع وتعاونهم، وحرصهم على مساندة بعضهم بعضاً، واحترام اختلاف احتياجاتهم وظروفهم.</p><h3>صور من التلاحم</h3><ul><li>مساندة الأسر المحتاجة عبر القنوات الرسمية.</li><li>المشاركة في المبادرات التطوعية.</li><li>نشر الكلمة الطيبة والرسائل الإيجابية.</li><li>احترام خصوصية الآخرين وعدم تداول معلوماتهم.</li><li>التعاون بين المدرسة والأسرة والمجتمع.</li></ul><h3>أثر التعاون</h3><p>يساعد التعاون على تقوية الثقة، وتخفيف الأعباء، وتنمية الشعور بأن أفراد المجتمع شركاء في المسؤولية.</p>`},
+{category:"المبادرة",title:"المشاركة الرقمية الواعية",desc:"كيف نستخدم المنصات الرقمية لنشر رسائل وطنية مسؤولة.",body:`<p>أصبحت المنصات الرقمية وسيلة مهمة للتواصل ونشر المعرفة. ويمكن توظيفها في المبادرات الوطنية لنشر رسائل التقدير والتوعية، بشرط أن يكون المحتوى صحيحاً ومحترماً ولا ينتهك خصوصية الآخرين.</p><h3>مواصفات المشاركة الرقمية الجيدة</h3><ul><li>أن تكون الرسالة واضحة وهادفة.</li><li>استخدام معلومات موثوقة ومصادر معروفة.</li><li>تجنب الشائعات والمعلومات غير المؤكدة.</li><li>احترام حقوق الصور والتصاميم والنصوص.</li><li>عدم نشر صور الأشخاص أو بياناتهم دون إذن.</li></ul><h3>أمثلة على محتوى مناسب</h3><p>رسالة شكر، أو تصميم توعوي، أو مقال قصير عن الانتماء، أو تعريف بأهمية التطوع، أو عرض يوضح أثر التعاون الأسري والمجتمعي.</p><h3>قبل النشر</h3><p>اسألي نفسك: هل المعلومة صحيحة؟ هل المصدر واضح؟ هل المحتوى يحترم الآخرين؟ إذا كانت الإجابة نعم، فهذه بداية جيدة لمشاركة رقمية مسؤولة.</p>`},
+{category:"القيم الوطنية",title:"المسؤولية المجتمعية تبدأ من الفرد",desc:"دور الفرد في خدمة مجتمعه والمساهمة في المبادرات.",body:`<p>المسؤولية المجتمعية تعني إدراك الفرد أثر تصرفاته فيمن حوله، واستعداده للمساهمة في تحسين المجتمع وفق قدرته واهتماماته.</p><h3>هل المسؤولية المجتمعية مرتبطة بالعمل الكبير فقط؟</h3><p>لا. فقد تبدأ من تصرف بسيط، مثل مساعدة شخص يحتاج إلى الدعم، أو المحافظة على المرافق، أو مشاركة معلومة نافعة، أو المشاركة في نشاط تطوعي منظم.</p><h3>المسؤولية في المدرسة</h3><ul><li>المحافظة على نظافة الفصول والمرافق.</li><li>التعاون في الأنشطة المدرسية.</li><li>احترام وقت الآخرين وجهودهم.</li><li>نشر ثقافة الاحترام والتقدير.</li></ul><h3>المسؤولية في المجتمع</h3><p>تظهر في التطوع، ومساندة المبادرات، واحترام الأنظمة، والمحافظة على البيئة، والتعامل الإيجابي مع الآخرين.</p>`},
+{category:"حماة الوطن",title:"التقدير والوفاء: ثقافة مجتمع",desc:"كيف يصبح الامتنان سلوكاً مستمراً وليس مناسبة مؤقتة.",body:`<p>التقدير قيمة إنسانية تعني الاعتراف بجهود الآخرين واحترام ما يقدمونه. وعندما يتحول التقدير إلى ثقافة عامة، يصبح المجتمع أكثر ترابطاً وتعاوناً.</p><h3>لماذا نعبّر عن الامتنان؟</h3><p>لأن الاعتراف بالجهد يعزز الاحترام المتبادل، ويذكّرنا بأن خدمة المجتمع مسؤولية تتكامل فيها أدوار كثيرة.</p><h3>طرق التعبير عن الوفاء</h3><ul><li>استخدام عبارات شكر صادقة ومحترمة.</li><li>تعريف الأجيال بقيمة الواجب والمسؤولية.</li><li>دعم الأسر ومراعاة احتياجاتها وخصوصيتها.</li><li>المشاركة في الفعاليات والأنشطة الهادفة.</li></ul><h3>الوفاء المستمر</h3><p>لا يرتبط الوفاء بيوم أو مناسبة محددة؛ بل يظهر في احترامنا للآخرين، ووعينا، ومواقفنا اليومية.</p>`}
+];
+
+let currentFilter="الكل";
+function renderArticles(){
+ const grid=document.getElementById("articleGrid");
+ const term=document.getElementById("searchInput").value.trim().toLowerCase();
+ const filtered=articles.filter(a=>(currentFilter==="الكل"||a.category===currentFilter)&&
+ (a.title.toLowerCase().includes(term)||a.desc.toLowerCase().includes(term)||a.category.toLowerCase().includes(term)||a.body.toLowerCase().includes(term)));
+ grid.innerHTML="";
+ if(!filtered.length){grid.innerHTML='<div style="text-align:center;color:#71817a;padding:40px;grid-column:1/-1">ما لقينا نتائج مطابقة. جرّبي كلمة ثانية.</div>';return;}
+ filtered.forEach(article=>{
+  const index=articles.indexOf(article),card=document.createElement("article");
+  card.className="article-card";
+  card.innerHTML=`<div class="card-top"><span class="card-number">${String(index+1).padStart(2,"0")}</span><span class="tag">${article.category}</span></div><h3>${article.title}</h3><p>${article.desc}</p><button class="read-link" onclick="openReader(${index})">قراءة الموضوع ←</button>`;
+  grid.appendChild(card);
+ });
+}
+function setFilter(button){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));button.classList.add("active");currentFilter=button.dataset.filter;renderArticles();}
+function openReader(index){const a=articles[index];document.getElementById("modalCategory").textContent=a.category;document.getElementById("modalTitle").textContent=a.title;document.getElementById("modalBody").innerHTML=a.body;document.getElementById("reader").classList.add("show");document.body.style.overflow="hidden";}
+function closeReader(){document.getElementById("reader").classList.remove("show");document.body.style.overflow="";}
+function outsideClose(e){if(e.target.id==="reader")closeReader();}
+function toggleMenu(){document.getElementById("nav").classList.toggle("open");}
+document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReader();});
+renderArticles();
+</script>
+</body>
+</html>
